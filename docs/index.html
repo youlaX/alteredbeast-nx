@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Builds Altered Beast for your Switch in this page, from your own PlayStation 2 disc.">
+<title>Installer - alteredbeast-nx</title>
+<link rel="icon" href="icon.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.jpg" alt="" width="72" height="72">
+    <div>
+      <h1>Altered Beast for Switch</h1>
+      <p>Builds the game for your Switch in this page, from your own PlayStation 2 disc.</p>
+    </div>
+  </header>
+
+  <section>
+    <p class="note">Your files stay on this computer: nothing is uploaded, and there is nothing to install.
+      This site has no game code or game data. Both are made here from your disc.</p>
+    <p id="unfit" class="note bad" hidden></p>
+
+    <form id="form">
+      <div class="field">
+        <label for="image">Your disc image</label>
+        <p id="image-help">The European PlayStation 2 disc (<code>SLES-53024</code>), as an <code>.iso</code> file.</p>
+        <input type="file" id="image" required aria-describedby="image-help image-note">
+        <p id="image-note" class="check" role="status"></p>
+      </div>
+      <div class="field">
+        <label for="cover">Your own cover picture (optional)</label>
+        <p id="cover-help">Becomes the game's icon in the homebrew menu; the middle square of it is used. Without it, the project's own drawing is.</p>
+        <input type="file" id="cover" accept="image/*" aria-describedby="cover-help">
+      </div>
+      <button class="button" id="start">Build my game</button>
+      <p id="where" class="check"></p>
+    </form>
+
+    <div id="progress" hidden>
+      <p>Keep this tab open. It takes about 3 to 10 minutes, depending on your computer.</p>
+      <ol id="steps"></ol>
+      <p id="status" role="status"></p>
+      <button type="button" id="stop">Stop</button>
+    </div>
+
+    <div id="result" hidden>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-text"></p>
+      <p><a class="button" id="save" hidden>Save the .zip</a></p>
+      <button type="button" id="again">Back to the files</button>
+    </div>
+
+    <details id="details" hidden><summary>Details</summary><pre id="log" tabindex="0" aria-label="Details"></pre></details>
+  </section>
+
+  <section>
+    <h2>You need</h2>
+    <ul>
+      <li>Chrome or Edge on a computer with at least 8 GB of memory. Firefox gives you one <code>.zip</code> instead of a folder.</li>
+      <li>Your own disc, as an image file. The Japanese disc is a different program and does not work.</li>
+      <li>A Switch that runs homebrew (Atmosph&egrave;re) and 2.3 GB free on its SD card.</li>
+    </ul>
+    <h2>On the Switch</h2>
+    <ol>
+      <li>Copy the finished <code>switch</code> folder to the root of the SD card. Folders that are already there are joined, not replaced.</li>
+      <li>Hold R while starting any installed game, so the homebrew menu has all the memory. The Album does not give the game enough.</li>
+      <li>Open <b>Altered Beast</b>.</li>
+    </ol>
+    <p>To update later, build again and replace the files. Your saves are in <code>switch/ABEAST/ABEAST.ps2</code>, which the installer
+      does not touch. Settings you changed in <code>launch.txt</code> are set back.</p>
+    <p>Do not share the program this page makes: it holds translated game code.</p>
+    <p><a href="https://github.com/youlaX/alteredbeast-nx">About the port, controls and known issues</a></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Made from your own disc: never commit or publish
+*.nro
+*.elf
+*.iso
+*.chd
+*.cso
+*.ps2
+*.state
+/source/games/
+/source/generated/
+/source/build/
+/source/third_party/
+__pycache__/
